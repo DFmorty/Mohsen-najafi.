@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محسن نجفی | پیمانکار برق صنعتی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1420;
+    --bg-soft:#0E1B2E;
+    --surface:#122239;
+    --surface-2:#0F1D31;
+    --line:#1E3654;
+    --line-soft:#182c46;
+    --copper:#D98A3D;
+    --copper-bright:#F0AE5C;
+    --safety:#F2C14E;
+    --text:#EAF1F8;
+    --text-dim:#9FB4CC;
+    --text-faint:#5E7791;
+    --radius:14px;
+    --maxw:1040px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Vazirmatn', sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper); color:#0A1420;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- Blueprint grid backdrop ---------- */
+  .grid-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, black 35%, transparent 90%);
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, black 35%, transparent 90%);
+    opacity:.55;
+    pointer-events:none;
+  }
+
+  /* ---------- Header / nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,20,32,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  header .bar{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-weight:800; letter-spacing:.2px; font-size:1.02rem;
+  }
+  .brand .bolt{
+    width:10px; height:10px; background:var(--copper);
+    transform:rotate(45deg);
+    box-shadow:0 0 12px 2px rgba(217,138,61,.65);
+    flex-shrink:0;
+  }
+  nav.links{display:flex; gap:26px; font-size:.92rem; color:var(--text-dim);}
+  nav.links a{transition:color .2s;}
+  nav.links a:hover{color:var(--copper-bright);}
+  .call-pill{
+    display:flex; align-items:center; gap:8px;
+    background:var(--copper); color:#0A1420;
+    padding:9px 16px; border-radius:999px;
+    font-weight:700; font-size:.86rem;
+    white-space:nowrap;
+  }
+  @media (max-width:720px){ nav.links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; padding:96px 0 70px; overflow:hidden;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--copper-bright); font-size:.86rem; letter-spacing:.5px;
+    border:1px solid var(--line); padding:6px 14px; border-radius:999px;
+    margin-bottom:26px; background:rgba(217,138,61,.06);
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--safety);
+    box-shadow:0 0 8px 2px rgba(242,193,78,.7); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+
+  h1.name{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    font-weight:900; letter-spacing:-.5px; line-height:1.15;
+    margin-bottom:14px;
+  }
+  h1.name span{color:var(--copper);}
+  .role{
+    font-size:clamp(1.05rem, 2.2vw, 1.35rem);
+    color:var(--text-dim); font-weight:500; margin-bottom:34px;
+    max-width:640px;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px;}
+  .btn-primary{
+    background:var(--copper); color:#0A1420; font-weight:800;
+    padding:14px 26px; border-radius:10px; font-size:.98rem;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .15s, box-shadow .15s;
+    box-shadow:0 10px 30px -10px rgba(217,138,61,.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--text);
+    padding:14px 26px; border-radius:10px; font-size:.98rem; font-weight:600;
+    transition:border-color .15s, color .15s;
+  }
+  .btn-ghost:hover{border-color:var(--copper); color:var(--copper-bright);}
+
+  /* stat rail */
+  .stat-rail{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; background:var(--surface);
+  }
+  .stat{padding:22px 20px; border-inline-start:1px solid var(--line);}
+  .stat:first-child{border-inline-start:none;}
+  .stat b{display:block; font-size:clamp(1.6rem,3.4vw,2.2rem); font-weight:900; color:var(--copper-bright);}
+  .stat span{color:var(--text-dim); font-size:.86rem;}
+  @media (max-width:640px){
+    .stat-rail{grid-template-columns:1fr;}
+    .stat{border-inline-start:none; border-top:1px solid var(--line);}
+    .stat:first-child{border-top:none;}
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:78px 0;}
+  .sec-head{margin-bottom:42px; display:flex; align-items:baseline; gap:14px;}
+  .sec-num{color:var(--text-faint); font-weight:800; font-size:.95rem;}
+  .sec-title{font-size:clamp(1.5rem,3vw,2rem); font-weight:800;}
+  .sec-line{flex:1; height:1px; background:var(--line);}
+
+  /* about */
+  .about-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:34px; color:var(--text-dim); font-size:1.02rem;
+  }
+  .about-card strong{color:var(--text); font-weight:700;}
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+  .tag{
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+    font-size:.85rem; color:var(--text-dim); background:var(--bg-soft);
+  }
+
+  /* skills - breaker switches */
+  .breaker-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:14px;
+  }
+  .breaker{
+    display:flex; align-items:center; gap:12px;
+    border:1px solid var(--line); background:var(--surface);
+    border-radius:10px; padding:15px 16px;
+    font-size:.92rem; color:var(--text);
+    transition:border-color .2s, background .2s;
+  }
+  .breaker:hover{border-color:var(--copper); background:var(--surface-2);}
+  .breaker .toggle{
+    width:22px; height:14px; border-radius:3px; border:1.5px solid var(--copper);
+    position:relative; flex-shrink:0;
+  }
+  .breaker .toggle::after{
+    content:""; position:absolute; top:1.5px; right:1.5px;
+    width:8px; height:8px; background:var(--copper); border-radius:2px;
+  }
+
+  /* ---------- Timeline (busbar) ---------- */
+  .timeline{position:relative; padding-inline-end:34px;}
+  .busbar{
+    position:absolute; top:6px; bottom:6px; right:6px; width:2px;
+    background:repeating-linear-gradient(var(--copper) 0 10px, transparent 10px 18px);
+    background-size:2px 36px;
+    animation:flow 1.4s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .busbar{animation:none;} }
+  @keyframes flow{ to{ background-position-y:-36px; } }
+
+  .job{position:relative; padding-inline-end:36px; margin-bottom:34px;}
+  .job:last-child{margin-bottom:0;}
+  .node{
+    position:absolute; top:8px; right:-1px; width:12px; height:12px;
+    background:var(--copper); transform:rotate(45deg);
+    box-shadow:0 0 0 4px var(--bg), 0 0 14px 2px rgba(217,138,61,.55);
+  }
+  .job-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px;
+  }
+  .job-head{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:6px;
+  }
+  .job-title{font-weight:800; font-size:1.08rem;}
+  .job-role{color:var(--copper-bright); font-weight:600; font-size:.88rem;}
+  .job-date{
+    color:var(--text-faint); font-size:.82rem; white-space:nowrap;
+    border:1px solid var(--line); padding:3px 10px; border-radius:999px;
+  }
+  .job-list{margin-top:14px; display:grid; gap:8px;}
+  .job-list li{
+    list-style:none; color:var(--text-dim); font-size:.94rem;
+    position:relative; padding-inline-end:18px;
+  }
+  .job-list li::before{
+    content:""; position:absolute; right:0; top:9px;
+    width:5px; height:5px; background:var(--copper); border-radius:50%;
+  }
+
+  /* education */
+  .edu-card{
+    display:flex; align-items:center; gap:20px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px;
+  }
+  .edu-icon{
+    width:52px; height:52px; border-radius:10px; background:var(--bg-soft);
+    border:1px solid var(--line); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--copper-bright); font-weight:900; font-size:1.1rem;
+  }
+  .edu-title{font-weight:800; margin-bottom:3px;}
+  .edu-sub{color:var(--text-dim); font-size:.92rem;}
+
+  /* footer / contact */
+  footer{
+    border-top:1px solid var(--line-soft); padding:70px 0 40px;
+    background:var(--bg-soft);
+  }
+  .contact-title{font-size:clamp(1.6rem,3.6vw,2.4rem); font-weight:900; margin-bottom:16px;}
+  .contact-sub{color:var(--text-dim); max-width:520px; margin-bottom:32px;}
+  .contact-row{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:56px;}
+  .phone-big{
+    display:inline-flex; align-items:center; gap:12px;
+    font-size:1.3rem; font-weight:900; color:var(--copper-bright);
+    direction:ltr;
+  }
+  .foot-bottom{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    border-top:1px solid var(--line-soft); padding-top:24px;
+    color:var(--text-faint); font-size:.82rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="bolt"></span> محسن نجفی</div>
+    <nav class="links">
+      <a href="#about">درباره من</a>
+      <a href="#skills">تخصص‌ها</a>
+      <a href="#experience">سوابق شغلی</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <a class="call-pill" href="tel:09162586044">۰۹۱۶ ۲۵۸ ۶۰۴۴</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap" style="position:relative;">
+    <div class="eyebrow"><span class="dot"></span> در دسترس برای پروژه‌های صنعتی و عمرانی</div>
+    <h1 class="name">محسن <span>نجفی</span></h1>
+    <p class="role">کارشناس مهندسی الکتروتکنیک &mdash; پیمانکار و مجری تأسیسات برق صنعتی با ۱۵ سال سابقهٔ اجرایی در پروژه‌های صنعتی، نیروگاهی، فولاد، درمانی، اداری و مسکونی.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="tel:09162586044">
+        تماس تلفنی برای مشاوره پروژه
+      </a>
+      <a class="btn-ghost" href="#experience">مشاهده سوابق اجرایی</a>
+    </div>
+    <div class="stat-rail">
+      <div class="stat"><b>۱۵+</b><span>سال سابقهٔ اجرایی</span></div>
+      <div class="stat"><b>۱۱</b><span>پروژهٔ صنعتی و عمرانی</span></div>
+      <div class="stat"><b>۰ تا ۱۰۰</b><span>اجرای کامل تأسیسات برقی</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">۰۱</span><h2 class="sec-title">درباره من</h2><div class="sec-line"></div></div>
+    <div class="about-card">
+      <p><strong>کارشناس مهندسی الکتروتکنیک</strong> با ۱۵ سال سابقهٔ اجرایی در پروژه‌های صنعتی، نیروگاهی، صنایع فولاد، درمانی، اداری و مسکونی. دارای تجربهٔ اجرای صفر تا صد تأسیسات برقی، نصب و راه‌اندازی تجهیزات الکتریکی، اجرای شبکه‌های قدرت و روشنایی، سیستم‌های اعلام حریق، موتورخانه و تابلوهای برق. متعهد به اجرای پروژه‌ها مطابق نقشه‌های اجرایی، استانداردهای فنی و الزامات ایمنی.</p>
+      <div class="tags">
+        <span class="tag">صنعتی</span>
+        <span class="tag">نیروگاهی</span>
+        <span class="tag">فولاد</span>
+        <span class="tag">درمانی</span>
+        <span class="tag">اداری</span>
+        <span class="tag">مسکونی</span>
+        <span class="tag">ورزشی</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">۰۲</span><h2 class="sec-title">تخصص‌ها</h2><div class="sec-line"></div></div>
+    <div class="breaker-grid">
+      <div class="breaker"><span class="toggle"></span> اجرای صفر تا صد تأسیسات برقی</div>
+      <div class="breaker"><span class="toggle"></span> نصب و راه‌اندازی تابلوهای برق</div>
+      <div class="breaker"><span class="toggle"></span> شبکهٔ قدرت و روشنایی</div>
+      <div class="breaker"><span class="toggle"></span> سیستم‌های اعلام حریق</div>
+      <div class="breaker"><span class="toggle"></span> موتورخانه</div>
+      <div class="breaker"><span class="toggle"></span> سینی و نردبان کابل</div>
+      <div class="breaker"><span class="toggle"></span> کابل‌کشی و سیم‌کشی صنعتی</div>
+      <div class="breaker"><span class="toggle"></span> لوله‌گذاری گالوانیزه</div>
+      <div class="breaker"><span class="toggle"></span> اورهال و تعمیرات اساسی</div>
+      <div class="breaker"><span class="toggle"></span> روشنایی محوطه و صنعتی</div>
+      <div class="breaker"><span class="toggle"></span> رفع پانچ لیست و تحویل پروژه</div>
+      <div class="breaker"><span class="toggle"></span> تست و راه‌اندازی تأسیسات</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">۰۳</span><h2 class="sec-title">سوابق شغلی</h2><div class="sec-line"></div></div>
+
+    <div class="timeline">
+      <div class="busbar"></div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">سنگ‌آهن مرکزی ایران &ndash; بافق</div><div class="job-role">پیمانکار و مجری طرح</div></div>
+            <div class="job-date">فروردین ۱۴۰۵ &ndash; خرداد ۱۴۰۵</div>
+          </div>
+          <ul class="job-list">
+            <li>رفع پانچ (Punch List)</li>
+            <li>تکمیل و اصلاح نواقص تأسیسات برقی ساختمان‌های اداری</li>
+            <li>تست و آماده‌سازی پروژه جهت تحویل</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">فولاد ارفع</div><div class="job-role">پیمانکار و مجری طرح</div></div>
+          </div>
+          <ul class="job-list">
+            <li>اجرای برق ساختمان اداری</li>
+            <li>اجرای برق ساختمان Data Center</li>
+            <li>کابل‌کشی، نصب تجهیزات و تابلوهای برق</li>
+            <li>مشارکت در اورهال و تعمیر اساسی تأسیسات برقی کوره</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">نیروگاه حرارتی بندرعباس</div><div class="job-role">پیمانکار / مجری</div></div>
+            <div class="job-date">مهر ۱۴۰۰ &ndash; اردیبهشت ۱۴۰۴</div>
+          </div>
+          <ul class="job-list">
+            <li>مجری تأسیسات برقی ساختمان اداری</li>
+            <li>اجرای کامل تأسیسات برقی ساختمان</li>
+            <li>لوله‌گذاری، کابل‌کشی و سیم‌کشی</li>
+            <li>نصب تجهیزات برقی و سیستم روشنایی</li>
+            <li>نصب و راه‌اندازی تابلوهای برق</li>
+            <li>رفع پانچ لیست و تحویل پروژه</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">مجتمع گندله‌سازی اردکان</div><div class="job-role">پیمانکار / مجری</div></div>
+            <div class="job-date">تیر ۱۴۰۰ &ndash; آذر ۱۴۰۳</div>
+          </div>
+          <ul class="job-list">
+            <li>مجری تأسیسات برقی سوله‌های صنعتی</li>
+            <li>اجرای سینی کابل و نردبان کابل</li>
+            <li>کابل‌کشی قدرت و روشنایی</li>
+            <li>اجرای لوله‌گذاری گالوانیزه</li>
+            <li>اجرای زیرساخت سیستم اعلام حریق</li>
+            <li>اجرای روشنایی سوله‌های صنعتی</li>
+            <li>اجرای روشنایی محوطه با پایه چراغ‌های ۱۲ متری</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">ساختمان مسکونی عدالت</div><div class="job-role">پیمانکار / مجری</div></div>
+            <div class="job-date">آذر ۱۳۹۸ &ndash; دی ۱۳۹۹</div>
+          </div>
+          <ul class="job-list">
+            <li>مجری تأسیسات برقی</li>
+            <li>اجرای کامل تأسیسات برقی ساختمان از مرحله لوله‌گذاری تا نصب تجهیزات و تحویل پروژه</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">سازمان اطلاعات استان</div><div class="job-role">پیمانکار / مجری</div></div>
+            <div class="job-date">بهمن ۱۳۹۷ &ndash; مرداد ۱۳۹۹</div>
+          </div>
+          <ul class="job-list">
+            <li>مجری صفر تا صد تأسیسات برقی</li>
+            <li>اجرای کامل تأسیسات برقی ساختمان</li>
+            <li>لوله‌گذاری، سیم‌کشی، کابل‌کشی</li>
+            <li>نصب تجهیزات و تابلوهای برق</li>
+            <li>تست و راه‌اندازی</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">ورزشگاه شش‌هزار نفری شاهدیه</div><div class="job-role">پیمانکار / مجری</div></div>
+          </div>
+          <ul class="job-list">
+            <li>مجری سیستم روشنایی</li>
+            <li>اجرای روشنایی ورزشگاه</li>
+            <li>نصب پایه‌ها، تجهیزات روشنایی و کابل‌کشی</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">ادارهٔ بیمه سلامت &ndash; شعبه شهید رجایی</div><div class="job-role">پیمانکار / مجری</div></div>
+          </div>
+          <ul class="job-list">
+            <li>لوله‌گذاری، کابل‌کشی روشنایی و پریز</li>
+            <li>اجرای کابل شبکه و دوربین</li>
+            <li>نصب تابلوهای برق و راه‌اندازی آن‌ها</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">بانک مسکن &ndash; شعبه مرکزی</div><div class="job-role">مجری</div></div>
+            <div class="job-date">۱۳۹۵ &ndash; ۱۳۹۷</div>
+          </div>
+          <ul class="job-list">
+            <li>مجری کامل تأسیسات برقی ساختمان</li>
+            <li>اجرای لوله‌گذاری برق</li>
+            <li>کابل‌کشی و سیم‌کشی</li>
+            <li>نصب تجهیزات الکتریکی</li>
+            <li>نصب تابلوهای برق ایستاده و دیواری</li>
+            <li>تست، راه‌اندازی و تحویل پروژه</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">درمانگاه آبادیس</div><div class="job-role">مجری</div></div>
+          </div>
+          <ul class="job-list">
+            <li>همکاری در اجرای تأسیسات برقی</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="node"></div>
+        <div class="job-card">
+          <div class="job-head">
+            <div><div class="job-title">بیمارستان شهید رهنمون</div><div class="job-role">مجری</div></div>
+            <div class="job-date">۱۳۹۱ &ndash; ۱۳۹۲</div>
+          </div>
+          <ul class="job-list">
+            <li>همکاری در اجرای تأسیسات برقی</li>
+            <li>کابل‌کشی</li>
+            <li>نصب تجهیزات برقی</li>
+            <li>اجرای بخش‌های محوله پروژه</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">۰۴</span><h2 class="sec-title">تحصیلات</h2><div class="sec-line"></div></div>
+    <div class="edu-card">
+      <div class="edu-icon">B.Sc</div>
+      <div>
+        <div class="edu-title">کارشناسی الکتروتکنیک</div>
+        <div class="edu-sub">گرایش: برق صنعتی</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-num" style="margin-bottom:14px; display:block; color:var(--text-faint);">۰۵</div>
+    <h2 class="contact-title">آماده همکاری در پروژهٔ شما</h2>
+    <p class="contact-sub">برای مشاوره، برآورد هزینه یا اجرای تأسیسات برقی پروژه‌های صنعتی، نیروگاهی و عمرانی، از طریق شماره زیر تماس بگیرید.</p>
+    <div class="contact-row">
+      <a class="phone-big" href="tel:09162586044">📞 0916 258 6044</a>
+    </div>
+    <div class="foot-bottom">
+      <span>محسن نجفی &mdash; پیمانکار و مجری تأسیسات برق صنعتی</span>
+      <span>کارشناسی الکتروتکنیک، گرایش برق صنعتی</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
